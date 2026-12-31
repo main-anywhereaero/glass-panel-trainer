@@ -68,7 +68,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const release = process.argv.includes("--release"), commit = run("git", "rev-parse", "HEAD"), changed = run("git", "status", "--porcelain") !== "";
   if (release) {
     let visibility = "unknown", pushed = false;
-    try { visibility = JSON.parse(run("gh", "repo", "view", REPO, "--json", "visibility")).visibility; pushed = JSON.parse(run("gh", "api", `repos/${REPO}/commits/${commit}`)).sha === commit; } catch { /* stays blocked */ }
+    try { visibility = JSON.parse(run("gh", "repo", "view", REPO, "--json", "visibility")).visibility; pushed = run("gh", "api", `repos/${REPO}/commits/${commit}`, "-q", ".sha") === commit; } catch { /* stays blocked */ }
     const expires = ["fresno", "norfolk"].map((d) => JSON.parse(read(`data/${d}.json`)).expires).sort()[0], why = blocked({ changed, visibility, pushed, expires, today: new Date().toISOString().slice(0, 10) });
     if (why.length) { console.error(["No student copy was made:", ...why.map((w) => `- ${w}`)].join("\n")); process.exit(1); }
   }
