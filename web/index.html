@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<!-- SPDX-License-Identifier: GPL-2.0-or-later -->
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Glass panel trainer</title><link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<main>
+  <p id="examples" role="note"><strong>Airspeeds and altitudes are examples only.</strong> Follow <span class="long">your </span>POH and <span class="long">your </span>CFI.</p>
+  <section id="school" aria-label="Lessons and checks" aria-live="polite"></section>
+  <div id="screens"><section id="pfd" aria-label="Primary flight display"></section><section id="mfd" aria-label="Multifunction display"></section><section id="standby" aria-label="Standby instruments"></section></div>
+  <nav id="bar" aria-label="Screens and controls"></nav>
+  <section id="pad" aria-label="Knobs and keys"></section>
+  <p id="msg" role="status"></p>
+  <div id="lower">
+  <form id="controls" onsubmit="return false" autocomplete="off">
+    <fieldset class="fly"><legend>Steer</legend><div class="pick" data-set="lateral"><button value="HDG">Heading bug</button><button value="NAV">Follow needle</button><button value="HAND">By hand</button></div>
+      <label>Bank <input id="bank" type="range" min="-30" max="30" step="1" value="0"><output id="bankv">0</output></label></fieldset>
+    <fieldset class="fly"><legend>Climb and descend</legend><div class="pick" data-set="vertical"><button value="ALT">Selected altitude</button><button value="GP">Follow glidepath</button><button value="HAND">By hand</button></div>
+      <label>Feet per minute <input id="vs" type="range" min="-1500" max="1000" step="50" value="0"><output id="vsv">0</output></label></fieldset>
+    <fieldset class="fly"><legend>Speed, KIAS</legend><div class="pick" data-ias><button value="0">Idle</button><button value="84">84 climb</button><button value="90">90 approach</button><button value="100">100 hold</button><button value="110">110</button><button value="120">120</button></div>
+      <label>Target <input id="ias" type="number" min="0" max="135" step="1" value="0"></label></fieldset>
+    <fieldset class="fly"><legend>Airplane</legend><button id="gear" aria-pressed="true">Gear</button>
+      <div class="pick" data-flaps><button value="UP">Flaps up</button><button value="T/O">T/O</button><button value="FULL">Full</button></div></fieldset>
+    <fieldset class="fly time"><legend>Wind and time</legend><label>From (true) <input id="wdir" type="number" min="0" max="360" step="10" value="300"></label><label>Knots <input id="wkt" type="number" min="0" max="40" step="1" value="0"></label>
+      <div class="pick" data-rate><button value="0">Pause</button><button value="1">1x</button><button value="2">2x</button><button value="4">4x</button></div></fieldset>
+    <fieldset class="type"><legend>Type it in, or turn the knob</legend>
+      <label><span>Heading bug</span> <input data-type="heading" type="text" inputmode="numeric"></label><label><span>Selected altitude</span> <input data-type="altitude" type="text" inputmode="numeric"></label>
+      <label><span>Course</span> <input data-type="course" type="text" inputmode="numeric"></label><label><span>Altimeter</span> <input data-type="altimeter" type="text" inputmode="decimal"></label>
+      <label><span id="comname">COM1 standby</span> <input data-type="com" type="text" inputmode="decimal"><button type="button" data-swap="COM">Swap</button></label>
+      <label><span id="navname">NAV1 standby</span> <input data-type="nav" type="text" inputmode="decimal"><button type="button" data-swap="NAV">Swap</button></label>
+      <label><span>Fix or airport</span> <input id="fix" type="text" maxlength="6" autocapitalize="characters" spellcheck="false"><button type="button" id="fixgo">Enter</button></label>
+      <p class="wide">With a keyboard, just type. Keys go to the <b id="side">right</b> screen.</p>
+      <details class="wide"><summary>Keyboard list</summary><dl id="keylist"></dl></details></fieldset>
+    <fieldset class="start"><legend>Start somewhere else</legend>
+      <div class="pick" id="place"><button value="KFAT">Fresno KFAT</button><button value="KHJO">Hanford KHJO</button><button value="KPVG">Hampton Roads KPVG</button></div>
+      <div class="pick" id="starts"></div>
+      <label>Any approach, 5 nm before its final fix <select id="any"></select></label></fieldset>
+  </form>
+  <footer>
+    <p><strong>Practice only. Not for navigation.</strong> Not affiliated with, endorsed by or approved by Garmin, Tecnam or the FAA. Time here is not loggable. Loaded: the RNAV (GPS), ILS and LOC approaches at Fresno, Hanford, and ten airports around Hampton Roads Executive (KPVG). VOR, NDB, TACAN and RNAV (RNP) approaches are left out, and other airports show none even where approaches exist. <span id="data"></span></p>
+    <details><summary>FAA data disclaimer</summary>
+      <p>The approaches come from the FAA's Coded Instrument Flight Procedures (CIFP). The FAA is not responsible for products derived from the CIFP.</p>
+      <p>Under 10 U.S.C. 456, no civil action may be brought against the United States on the basis of the content of a navigational aid prepared or disseminated by the FAA.</p>
+      <p>The CIFP is provided "as is". The FAA makes no warranty, express or implied, including the implied warranties of merchantability and fitness for a particular purpose or arising by statute, course of dealing or usage in trade, as to its accuracy and functioning.</p>
+      <p>Neither the FAA nor its personnel will be liable for any claims, losses or damages arising from or connected with the use of the CIFP. The user agrees to hold the FAA harmless. The user's sole and exclusive remedy is to stop using it.</p>
+    </details>
+    <p>Free software with no warranty, under the <a href="/LICENSE">GNU GPL v2 or later</a>. Displays: <a href="https://github.com/Tehcnological/webglass/tree/7f1abf5bd4f06641582b20b38353fea1dfe6e388" target="_blank" rel="noopener">WebGlass</a>, &copy; 2026 Christopher DeFoe, ported from FlightGear's FG1000, &copy; 2018 Stuart Buchanan. Navigator and this page &copy; 2026 Anywhere Aero. Screen font: Saira Semi Condensed (<a href="/vendor/webglass/src/fonts/OFL.txt">OFL 1.1</a>).</p>
+  </footer>
+  </div>
+</main>
+<script type="module" src="app.ts"></script>
+</html>

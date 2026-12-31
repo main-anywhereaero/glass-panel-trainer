@@ -1,0 +1,17 @@
+{
+  "name": "glass-panel-trainer",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Browser practice for airplanes with Garmin G950 or G1000 displays. Not affiliated with Garmin. Not for navigation.",
+  "license": "GPL-2.0-or-later",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "start": "node tools/serve.mjs",
+    "phone": "node tools/serve.mjs --phone",
+    "pack": "node tools/pack.mjs",
+    "nav": "python3 -I tools/build_nav.py"
+  }
+}
